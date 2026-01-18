@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cypher AI – Login</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #050609;
+      --card-bg: #111318;
+      --card-border: #1f2933;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --input-bg: #181b22;
+      --input-border: #272b35;
+      --primary: #ff7433;     /* orange like hero button */
+      --primary-hover: #ff843f;
+      --google-bg: #20242d;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, #13151b 0, var(--bg) 55%, #000 100%);
+      color: var(--text-main);
+    }
+
+    /* faint diagonal lines like main hero */
+    .lines {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .line {
+      position: absolute;
+      width: 140%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #f97316, transparent);
+      opacity: 0.08;
+      transform-origin: left;
+    }
+
+    .line:nth-child(1) {
+      top: 20%;
+      left: -20%;
+      transform: rotate(26deg);
+    }
+    .line:nth-child(2) {
+      top: 55%;
+      right: -10%;
+      transform: rotate(26deg);
+    }
+
+    /* LOGIN CARD */
+    .login-wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 460px;
+      padding: 24px;
+    }
+
+    .login-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      border: 1px solid var(--card-border);
+      padding: 32px 32px 28px;
+      box-shadow:
+        0 20px 40px rgba(0,0,0,0.65),
+        0 0 0 1px rgba(255, 255, 255, 0.02);
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(249, 115, 22, 0.25);
+      background: rgba(15, 23, 42, 0.7);
+      margin-bottom: 16px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #f97316;
+      box-shadow: 0 0 10px rgba(249, 115, 22, 0.9);
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: #e5e7eb;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--input-border);
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-size: 14px;
+    }
+
+    .form-input::placeholder {
+      color: #6b7280;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px rgba(255, 116, 51, 0.4);
+    }
+
+    .primary-btn {
+      margin-top: 4px;
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #111827;
+      background: var(--primary);
+      cursor: pointer;
+      box-shadow: 0 0 30px rgba(255, 116, 51, 0.6);
+      transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+    }
+
+    .primary-btn:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 0 40px rgba(255, 140, 71, 0.7);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 18px 0;
+      color: #4b5563;
+      font-size: 12px;
+    }
+
+    .divider span {
+      height: 1px;
+      flex: 1;
+      background: linear-gradient(to right, transparent, #4b5563, transparent);
+    }
+
+    .google-btn {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--input-border);
+      background: var(--google-bg);
+      color: var(--text-main);
+      padding: 10px 14px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .google-logo {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      background: conic-gradient(from 45deg,
+        #4285F4 0 25%, #34A853 25% 50%, #FBBC05 50% 75%, #EA4335 75% 100%);
+    }
+
+    .footer-text {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .footer-text a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-text a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 480px) {
+      .login-card {
+        padding: 24px 20px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Diagonal hero-style lines -->
+  <div class="lines">
+    <div class="line"></div>
+    <div class="line"></div>
+  </div>
+
+  <div class="login-wrapper">
+    <div class="login-card">
+      <div class="brand-pill">
+        <div class="brand-dot"></div>
+        Cypher AI · Secure Sign In
+      </div>
+
+      <h1>Welcome Back</h1>
+      <p class="subtitle">Please enter your details to sign in.</p>
+
+      <form>
+        <div class="form-group">
+          <label class="form-label" for="username">Username</label>
+          <input class="form-input" id="username" type="text" placeholder="Enter your email" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input class="form-input" id="password" type="password" placeholder="Enter your password" />
+        </div>
+
+        <button type="submit" class="primary-btn">Sign In</button>
+
+        <div class="divider">
+          <span></span>
+          OR
+          <span></span>
+        </div>
+
+        <button type="button" class="google-btn">
+          <span class="google-logo"></span>
+          <span>Sign in with Google</span>
+        </button>
+      </form>
+
+<p class="footer-text">
+  Don’t have an account?
+  <a href="index.html">Sign up</a>
+</p>
+
+<p class="footer-text" style="margin-top: 10px;">
+  <a href="login.html">← Back to Home</a>
+</p>
+
+    </div>
+  </div>
+  <script>
+document.querySelector('form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+
+    // Replace these with your own validation or API call for real login
+    if (username === 'admin' && password === 'password123') {
+        localStorage.setItem('isLoggedIn', 'true');
+        localStorage.setItem('username', username);
+        window.location.href = 'index.html';  // Redirect to main page after login
+    } else {
+        alert('Invalid username or password');
+    }
+});
+</script>
+
+  
+
+</body>
+</html>
